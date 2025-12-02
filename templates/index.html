@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Philosophy Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .typing::after { content: "▍"; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .bot-msg.thinking { font-style: italic; color: #666; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <h1>Philosophy Chatbot</h1>
+
+  <label>
+    <input type="checkbox" id="remember" checked>
+    Remember conversation (better context)
+  </label>
+
+  <div id="chatbox"></div>
+
+  <textarea id="userInput" placeholder="Ask a question..."></textarea>
+  <div style="margin-top:8px;">
+    <button id="sendBtn">Send</button>
+    <button id="saveBtn">Save (download JSON)</button>
+    <button id="clearBtn">Clear Conversation</button>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
